@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · Twitter'">Twitter</title>
+    <link rel="stylesheet" th:href="@{/css/Twitter.css}">
+    <script th:src="@{/js/htmx.min.js}" defer></script>
+</head>
+<body>
+
+<div th:fragment="shell(content)" class="shell">
+    <nav class="col-left" aria-label="Main">
+        <a class="brand" th:href="@{/}">Twitter</a>
+        <ul>
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a href="#">Profile</a></li>
+        </ul>
+    </nav>
+    <main class="col-centre" th:insert="${content}"></main>
+    <aside class="col-right">
+        <div class="card">
+            <p class="muted">Signed-out view. Your account summary will appear here once login is added.</p>
+        </div>
+    </aside>
+</div>
+
+</body>
+</html>
