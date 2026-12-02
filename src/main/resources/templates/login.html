@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Log in')}"></head>
+<body>
+<main class="auth-card">
+    <h1 class="brand">Twitter</h1>
+    <h2>Log in</h2>
+
+    <p class="notice" th:if="${param.registered}">Account created. You can log in now.</p>
+    <p class="notice" th:if="${param.logout}">You have been logged out.</p>
+    <p class="error" th:if="${error}" th:text="${error}">Wrong username or password</p>
+
+    <form th:action="@{/login}" method="post">
+        <label>Username
+            <input type="text" name="username" th:value="${username}" required autofocus autocomplete="username">
+        </label>
+        <label>Password
+            <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="primary">Log in</button>
+    </form>
+
+    <p class="alt">New here? <a th:href="@{/register}">Create an account</a></p>
+</main>
+</body>
+</html>

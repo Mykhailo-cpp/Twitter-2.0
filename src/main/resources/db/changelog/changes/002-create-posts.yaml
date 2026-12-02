@@ -1,0 +1,45 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-posts
+      author: twitter
+      changes:
+        - createTable:
+            tableName: posts
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: author_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_posts_author
+                    references: users(id)
+                    deleteCascade: true
+              - column:
+                  name: text
+                  type: varchar(280)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: parent_id
+                  type: bigint
+                  constraints:
+                    foreignKeyName: fk_posts_parent
+                    references: posts(id)
+                    deleteCascade: true
+              - column:
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+        - sql:
+            sql: CREATE INDEX idx_posts_author_created ON posts (author_id, created_at DESC, id DESC)
+        - sql:
+            sql: CREATE INDEX idx_posts_created ON posts (created_at DESC, id DESC)

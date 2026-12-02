@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-likes
+      author: twitter
+      changes:
+        - createTable:
+            tableName: likes
+            columns:
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_likes_user
+                    references: users(id)
+                    deleteCascade: true
+              - column:
+                  name: post_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_likes_post
+                    references: posts(id)
+                    deleteCascade: true
+              - column:
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: likes
+            columnNames: user_id, post_id
+            constraintName: pk_likes
+        - createIndex:
+            tableName: likes
+            indexName: idx_likes_post
+            columns:
+              - column:
+                  name: post_id

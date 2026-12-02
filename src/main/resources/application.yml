@@ -22,3 +22,14 @@ management:
     web:
       exposure:
         include: health,info
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTc5NjA4MzIwMH0.Ah7tFMsaQhEF5-p9deu6EiSGdEmJnkfnsST3ViO3GUY}
+    expiration-minutes: 60
+    cookie-name: pulse_token
+    cookie-secure: ${JWT_COOKIE_SECURE:false}
+
+logging:
+  level:
+    org.springframework.security: DEBUG

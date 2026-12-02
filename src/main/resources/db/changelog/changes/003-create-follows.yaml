@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-follows
+      author: twitter
+      changes:
+        - createTable:
+            tableName: follows
+            columns:
+              - column:
+                  name: follower_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_follows_follower
+                    references: users(id)
+                    deleteCascade: true
+              - column:
+                  name: followee_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_follows_followee
+                    references: users(id)
+                    deleteCascade: true
+              - column:
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: follows
+            columnNames: follower_id, followee_id
+            constraintName: pk_follows
+        - sql:
+            sql: ALTER TABLE follows ADD CONSTRAINT ck_follows_not_self CHECK (follower_id <> followee_id)
+        - createIndex:
+            tableName: follows
+            indexName: idx_follows_followee
+            columns:
+              - column:
+                  name: followee_id

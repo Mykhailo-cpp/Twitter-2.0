@@ -19,8 +19,15 @@
     </nav>
     <main class="col-centre" th:insert="${content}"></main>
     <aside class="col-right">
-        <div class="card">
-            <p class="muted">Signed-out view. Your account summary will appear here once login is added.</p>
+        <div class="card" th:if="${user != null}">
+            <p><strong th:text="${user.displayName}">Name</strong></p>
+            <p class="muted">@<span th:text="${user.username}">username</span></p>
+            <form th:action="@{/logout}" method="post" style="margin-top: 12px;">
+                <button type="submit" class="link">Log out</button>
+            </form>
+        </div>
+        <div class="card" th:if="${user == null}">
+            <p class="muted">Signed-out view.</p>
         </div>
     </aside>
 </div>
