@@ -52,3 +52,5 @@ test {
 	systemProperty 'docker.host', 'npipe:////./pipe/docker_engine'
 	jvmArgs '-Duser.timezone=UTC'
 }
+
+bootJar { archiveFileName = 'app.jar' }

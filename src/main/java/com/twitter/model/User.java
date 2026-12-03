@@ -8,7 +8,6 @@ import java.time.Instant;
 @Entity
 @Table(name = "users")
 @Getter
-@Setter
 @NoArgsConstructor
 @RequiredArgsConstructor
 public class User {

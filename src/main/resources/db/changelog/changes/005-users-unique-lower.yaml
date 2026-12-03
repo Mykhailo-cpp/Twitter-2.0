@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-users-unique-lower
+      author: twitter
+      changes:
+        - sql:
+            sql: CREATE UNIQUE INDEX uq_users_username_lower ON users (lower(username))
+        - sql:
+            sql: CREATE UNIQUE INDEX uq_users_email_lower ON users (lower(email))

@@ -62,3 +62,32 @@ a { color: inherit; text-decoration: none; }
     .col-left ul { display: flex; gap: 4px; margin: 0; }
     .col-centre { border: 0; }
 }
+
+/* ---- buttons and text ---- */
+.primary { background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+.primary:hover { filter: brightness(0.95); }
+.link { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; cursor: pointer; }
+.danger { color: #f4212e; }
+.field-error, .error { color: #f4212e; font-size: 0.9rem; margin: 4px 0; }
+.notice { color: #00ba7c; }
+.alt { color: var(--muted); }
+.empty { padding: 16px; }
+
+/* ---- compose box ---- */
+.composer { display: grid; gap: 8px; padding: 16px; border-bottom: 1px solid var(--border); }
+.composer textarea { width: 100%; min-height: 80px; resize: vertical; font: inherit; font-size: 1.1rem; color: var(--text); background: transparent; border: 0; outline: none; }
+.composer-actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+.composer .field-error { margin: 0; }
+
+/* ---- posts and profile ---- */
+.post { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.post-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.post-text { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.profile-header { padding: 16px; border-bottom: 1px solid var(--border); }
+.profile-header p { margin: 4px 0; }
+
+/* ---- login and register ---- */
+.auth-card { max-width: 400px; margin: 48px auto; padding: 24px; }
+.auth-card label { display: grid; gap: 4px; margin: 12px 0; }
+.auth-card input { padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
+.auth-card .primary { width: 100%; margin-top: 8px; }

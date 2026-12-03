@@ -9,11 +9,10 @@ import jakarta.transaction.Transactional;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.util.StringUtils;
 
 import java.util.Locale;
 import java.util.Optional;
-
-import static org.apache.commons.lang3.StringUtils.isBlank;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -41,12 +40,14 @@ public class UserServiceImpl implements UserService {
            throw new DuplicateFieldException("email", "An account with this email already exists");
        }
 
-       String displayName = isBlank(request.getDisplayName()) ? username : request.getDisplayName().trim();
+        String displayName = StringUtils.hasText(request.getDisplayName())
+                ? request.getDisplayName().trim()
+                : username;
 
        User user = new User(username, email, passwordEncoder.encode(request.getPassword()), displayName);
 
        try{
-           return userRepository.save(user);
+           return userRepository.saveAndFlush(user);
        } catch (DataIntegrityViolationException ex) {
            throw new DuplicateFieldException("username", "This username or email is already taken");
        }

@@ -1,25 +1,29 @@
 package com.twitter.controller.view;
 
-import com.twitter.model.User;
-import com.twitter.service.UserService;
-import lombok.RequiredArgsConstructor;
+import com.twitter.dto.CreatePostRequest;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import com.twitter.dto.PostView;
+import com.twitter.service.PostService;
+
+import lombok.RequiredArgsConstructor;
+
 @Controller
 @RequiredArgsConstructor
 public class HomeController {
 
-    private final UserService userService;
+    private final PostService postService;
 
     @GetMapping("/")
     public String home(Authentication authentication, Model model) {
-        User user = userService.findByUsername(authentication.getName())
-                .orElseThrow(() -> new IllegalStateException("Authenticated user not found"));
-        model.addAttribute("user", user);
+        String viewer = authentication.getName();
+        model.addAttribute("form", new CreatePostRequest());
+        model.addAttribute("posts", postService.findLatestByAuthor(viewer).stream()
+                .map(post -> PostView.from(post, viewer))
+                .toList());
         return "home";
     }
-
 }

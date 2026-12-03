@@ -3,9 +3,18 @@
 <head th:fragment="head(title)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="_csrf" th:content="${_csrf?.token}">
     <title th:text="${title} + ' · Twitter'">Twitter</title>
-    <link rel="stylesheet" th:href="@{/css/Twitter.css}">
+    <link rel="stylesheet" th:href="@{/css/twitter.css}">
     <script th:src="@{/js/htmx.min.js}" defer></script>
+    <script>
+        document.addEventListener('htmx:configRequest', function (event) {
+            var meta = document.querySelector('meta[name="_csrf"]');
+            if (meta && meta.content) {
+                event.detail.headers['X-XSRF-TOKEN'] = meta.content;
+            }
+        });
+    </script>
 </head>
 <body>
 
@@ -14,20 +23,19 @@
         <a class="brand" th:href="@{/}">Twitter</a>
         <ul>
             <li><a th:href="@{/}">Home</a></li>
-            <li><a href="#">Profile</a></li>
+            <li th:if="${currentUser != null}">
+                <a th:href="@{/users/{username}(username=${currentUser.username})}">Profile</a>
+            </li>
         </ul>
     </nav>
     <main class="col-centre" th:insert="${content}"></main>
     <aside class="col-right">
-        <div class="card" th:if="${user != null}">
-            <p><strong th:text="${user.displayName}">Name</strong></p>
-            <p class="muted">@<span th:text="${user.username}">username</span></p>
+        <div class="card" th:if="${currentUser != null}">
+            <p><strong th:text="${currentUser.displayName}">Name</strong></p>
+            <p class="muted">@<span th:text="${currentUser.username}">username</span></p>
             <form th:action="@{/logout}" method="post" style="margin-top: 12px;">
                 <button type="submit" class="link">Log out</button>
             </form>
-        </div>
-        <div class="card" th:if="${user == null}">
-            <p class="muted">Signed-out view.</p>
         </div>
     </aside>
 </div>

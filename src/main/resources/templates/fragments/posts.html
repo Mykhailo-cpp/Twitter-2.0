@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:hx-on="http://www.w3.org/1999/xhtml" lang="en">
+<body>
+
+<form th:fragment="composer" id="composer" class="composer" th:object="${form}"
+      th:attr="hx-post=@{/posts}" hx-target="#timeline" hx-swap="afterbegin"
+      hx-on::after-request="if (event.detail.successful && !event.detail.xhr.getResponseHeader('HX-Retarget')) { this.reset(); this.querySelector('[data-count]').textContent = 280; var empty = document.getElementById('empty'); if (empty) { empty.remove(); } }">
+    <textarea th:field="*{text}" rows="3" maxlength="280" placeholder="What is happening?"
+              aria-label="Post text"
+              oninput="this.form.querySelector('[data-count]').textContent = 280 - this.value.length"></textarea>
+    <p class="field-error" th:if="${#fields.hasErrors('text')}" th:errors="*{text}">Post error</p>
+    <div class="composer-actions">
+        <span class="muted" data-count aria-live="polite"
+              th:with="left=${280 - (form.text == null ? 0 : #strings.length(form.text))}"
+              th:text="${left}">280</span>
+        <button type="submit" class="primary">Post</button>
+    </div>
+</form>
+
+<article th:fragment="postCard" class="post" th:id="'post-' + ${post.id}">
+    <div class="post-head">
+        <a th:href="@{/users/{username}(username=${post.authorUsername})}">
+            <strong th:text="${post.authorDisplayName}">Name</strong>
+        </a>
+        <span class="muted" th:text="'@' + ${post.authorUsername} + ' · ' + ${post.createdLabel}">@user · Dec 2, 10:00</span>
+    </div>
+    <p class="post-text" th:text="${post.text}">Post text</p>
+    <button th:if="${post.mine}" type="button" class="link danger"
+            th:attr="hx-delete=@{/posts/{id}(id=${post.id})}"
+            hx-target="closest .post" hx-swap="outerHTML"
+            hx-confirm="Delete this post?">Delete</button>
+</article>
+
+</body>
+</html>
