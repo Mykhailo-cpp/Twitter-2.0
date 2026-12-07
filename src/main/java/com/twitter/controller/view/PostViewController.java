@@ -1,6 +1,6 @@
 package com.twitter.controller.view;
 
-import com.twitter.dto.CreatePostRequest;
+import com.twitter.dto.post.CreatePostRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
-import com.twitter.dto.PostView;
+import com.twitter.dto.post.PostView;
 import com.twitter.model.Post;
 import com.twitter.service.PostService;
 
@@ -22,7 +22,7 @@ import lombok.RequiredArgsConstructor;
 
 @Controller
 @RequiredArgsConstructor
-public class PostController {
+public class PostViewController {
 
     private final PostService postService;
 

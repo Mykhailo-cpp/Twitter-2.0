@@ -1,4 +1,4 @@
-package com.twitter.dto;
+package com.twitter.dto.post;
 
 import com.twitter.model.Post;
 

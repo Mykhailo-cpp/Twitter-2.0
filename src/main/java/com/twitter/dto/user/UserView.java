@@ -1,4 +1,4 @@
-package com.twitter.dto;
+package com.twitter.dto.user;
 
 import com.twitter.model.User;
 

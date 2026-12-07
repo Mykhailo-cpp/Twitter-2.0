@@ -3,7 +3,9 @@ package com.twitter.advice;
 import java.util.Map;
 
 import com.twitter.exception.DuplicateFieldException;
+import com.twitter.exception.InvalidCursorException;
 import com.twitter.exception.PostNotFoundException;
+import com.twitter.exception.SelfFollowException;
 import com.twitter.exception.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -58,6 +60,18 @@ public class GlobalExceptionHandler {
         }
         ModelAndView view = new ModelAndView("error/404");
         view.setStatus(HttpStatus.NOT_FOUND);
+        return view;
+    }
+
+    @ExceptionHandler({SelfFollowException.class, InvalidCursorException.class})
+    public Object handleBadRequest(RuntimeException ex, HttpServletRequest request) {
+        if (isApiRequest(request)) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(Map.of("message", ex.getMessage()));
+        }
+        ModelAndView view = new ModelAndView("error/400");
+        view.setStatus(HttpStatus.BAD_REQUEST);
+        view.addObject("message", ex.getMessage());
         return view;
     }
 

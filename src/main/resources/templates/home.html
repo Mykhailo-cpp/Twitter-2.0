@@ -7,10 +7,8 @@
         <h1 class="page-title">Home</h1>
         <div th:replace="~{fragments/posts :: composer}"></div>
         <div id="timeline">
-            <p id="empty" class="muted empty" th:if="${#lists.isEmpty(posts)}">No posts yet. Write your first one above.</p>
-            <th:block th:each="post : ${posts}">
-                <div th:replace="~{fragments/posts :: postCard}"></div>
-            </th:block>
+            <p id="empty" class="muted empty" th:if="${#lists.isEmpty(posts)}">Nothing here yet. Write a post, or follow someone to see their posts.</p>
+            <th:block th:replace="~{fragments/posts :: postList}"></th:block>
         </div>
     </section>
 </div>

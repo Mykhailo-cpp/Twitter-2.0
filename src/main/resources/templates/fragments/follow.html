@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+
+<div th:fragment="followBox" id="follow-box" class="follow-box">
+    <p class="muted stats">
+        <a th:href="@{/users/{username}/following(username=${profile.username})}"><strong th:text="${followingCount}">0</strong> following</a>
+        <a th:href="@{/users/{username}/followers(username=${profile.username})}"><strong th:text="${followerCount}">0</strong> followers</a>
+    </p>
+    <button th:if="${canFollow and not following}" type="button" class="primary"
+            th:attr="hx-post=@{/users/{username}/follow(username=${profile.username})}"
+            hx-target="#follow-box" hx-swap="outerHTML">Follow</button>
+    <button th:if="${canFollow and following}" type="button" class="secondary"
+            th:attr="hx-delete=@{/users/{username}/follow(username=${profile.username})}"
+            hx-target="#follow-box" hx-swap="outerHTML">Unfollow</button>
+</div>
+
+<!-- Follow button on a list row. Model: target (username), following. -->
+<span th:fragment="rowButton" class="row-follow">
+    <button th:if="${not following}" type="button" class="primary small"
+            th:attr="hx-post=@{/users/{username}/follow(username=${target}, view='row')}"
+            hx-target="closest .row-follow" hx-swap="outerHTML">Follow</button>
+    <button th:if="${following}" type="button" class="secondary small"
+            th:attr="hx-delete=@{/users/{username}/follow(username=${target}, view='row')}"
+            hx-target="closest .row-follow" hx-swap="outerHTML">Unfollow</button>
+</span>
+
+<!-- One row of a followers/following list. Model: row (UserRowView). -->
+<div th:fragment="userRow" class="user-row">
+    <div>
+        <a th:href="@{/users/{username}(username=${row.username})}">
+            <strong th:text="${row.displayName}">Name</strong>
+        </a>
+        <span class="muted" th:text="'@' + ${row.username}">@user</span>
+        <p class="muted" th:if="${row.bio != null}" th:text="${row.bio}">Bio</p>
+    </div>
+    <th:block th:if="${row.canFollow}" th:with="target=${row.username}, following=${row.following}">
+        <span th:replace="~{fragments/follow :: rowButton}"></span>
+    </th:block>
+</div>
+
+</body>
+</html>

@@ -8,9 +8,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.twitter.dto.AuthResponse;
-import com.twitter.dto.LoginRequest;
-import com.twitter.dto.RegistrationRequest;
+import com.twitter.dto.auth.AuthResponse;
+import com.twitter.dto.auth.LoginRequest;
+import com.twitter.dto.auth.RegistrationRequest;
 import com.twitter.service.AuthService;
 import com.twitter.service.UserService;
 

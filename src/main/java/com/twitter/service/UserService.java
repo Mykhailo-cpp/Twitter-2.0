@@ -1,6 +1,6 @@
 package com.twitter.service;
 
-import com.twitter.dto.RegistrationRequest;
+import com.twitter.dto.auth.RegistrationRequest;
 import com.twitter.model.User;
 
 import java.util.Optional;

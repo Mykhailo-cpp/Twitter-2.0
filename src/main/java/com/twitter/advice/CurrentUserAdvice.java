@@ -6,7 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
-import com.twitter.dto.UserView;
+import com.twitter.dto.user.UserView;
 import com.twitter.service.UserService;
 
 import lombok.RequiredArgsConstructor;

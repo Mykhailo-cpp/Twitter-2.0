@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head(${heading})}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell(~{::section})}">
+    <section>
+        <h1 class="page-title" th:text="${heading}">Followers</h1>
+        <div class="tabs">
+            <a th:href="@{/users/{username}(username=${owner.username})}">&larr; Profile</a>
+            <a th:href="@{/users/{username}/followers(username=${owner.username})}">Followers</a>
+            <a th:href="@{/users/{username}/following(username=${owner.username})}">Following</a>
+        </div>
+        <p class="muted empty" th:if="${#lists.isEmpty(rows)}" th:text="${emptyText}">Nobody here yet.</p>
+        <th:block th:each="row : ${rows}">
+            <div th:replace="~{fragments/follow :: userRow}"></div>
+        </th:block>
+    </section>
+</div>
+</body>
+</html>

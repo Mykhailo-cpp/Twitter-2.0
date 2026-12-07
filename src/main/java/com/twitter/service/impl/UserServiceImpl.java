@@ -1,6 +1,6 @@
 package com.twitter.service.impl;
 
-import com.twitter.dto.RegistrationRequest;
+import com.twitter.dto.auth.RegistrationRequest;
 import com.twitter.exception.DuplicateFieldException;
 import com.twitter.model.User;
 import com.twitter.repository.UserRepository;

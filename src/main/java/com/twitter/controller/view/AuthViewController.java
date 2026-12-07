@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import com.twitter.dto.RegistrationRequest;
+import com.twitter.dto.auth.RegistrationRequest;
 import com.twitter.exception.DuplicateFieldException;
 import com.twitter.service.AuthService;
 import com.twitter.service.UserService;

@@ -1,4 +1,4 @@
-package com.twitter.dto;
+package com.twitter.dto.post;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;

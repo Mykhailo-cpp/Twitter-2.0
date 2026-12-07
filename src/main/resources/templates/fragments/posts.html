@@ -31,5 +31,14 @@
             hx-confirm="Delete this post?">Delete</button>
 </article>
 
+<th:block th:fragment="postList">
+    <th:block th:each="post : ${posts}">
+        <div th:replace="~{fragments/posts :: postCard}"></div>
+    </th:block>
+    <div th:if="${nextCursor != null}" class="load-more"
+         th:attr="hx-get=@{${moreUrl}(cursor=${nextCursor})}"
+         hx-trigger="revealed" hx-swap="outerHTML">Loading more…</div>
+</th:block>
+
 </body>
 </html>

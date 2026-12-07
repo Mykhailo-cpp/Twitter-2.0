@@ -10,12 +10,11 @@
             <p class="muted">@<span th:text="${profile.username}">username</span></p>
             <p th:if="${profile.bio != null}" th:text="${profile.bio}">Bio</p>
             <p class="muted"><span th:text="${postCount}">0</span> posts</p>
+            <div th:replace="~{fragments/follow :: followBox}"></div>
         </div>
         <div id="timeline">
             <p id="empty" class="muted empty" th:if="${#lists.isEmpty(posts)}">No posts yet.</p>
-            <th:block th:each="post : ${posts}">
-                <div th:replace="~{fragments/posts :: postCard}"></div>
-            </th:block>
+            <th:block th:replace="~{fragments/posts :: postList}"></th:block>
         </div>
     </section>
 </div>

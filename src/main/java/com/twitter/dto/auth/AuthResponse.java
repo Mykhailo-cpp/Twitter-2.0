@@ -1,4 +1,4 @@
-package com.twitter.dto;
+package com.twitter.dto.auth;
 
 public record AuthResponse(
         String accessToken,
