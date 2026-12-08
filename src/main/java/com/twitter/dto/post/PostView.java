@@ -12,13 +12,19 @@ public record PostView(
         String authorUsername,
         String authorDisplayName,
         String createdLabel,
-        boolean mine
+        boolean mine,
+        long likeCount,
+        boolean likedByViewer
 ) {
 
     private static final DateTimeFormatter LABEL =
             DateTimeFormatter.ofPattern("MMM d, HH:mm", Locale.ENGLISH).withZone(ZoneId.systemDefault());
 
     public static PostView from(Post post, String viewerUsername) {
+        return from(post, viewerUsername, 0L, false);
+    }
+
+    public static PostView from(Post post, String viewerUsername, long likeCount, boolean likedByViewer) {
         String authorUsername = post.getAuthor().getUsername();
         return new PostView(
                 post.getId(),
@@ -26,6 +32,8 @@ public record PostView(
                 authorUsername,
                 post.getAuthor().getDisplayName(),
                 LABEL.format(post.getCreatedAt()),
-                authorUsername.equals(viewerUsername));
+                authorUsername.equals(viewerUsername),
+                likeCount,
+                likedByViewer);
     }
 }

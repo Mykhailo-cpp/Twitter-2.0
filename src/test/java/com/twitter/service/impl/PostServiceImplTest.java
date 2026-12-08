@@ -1,4 +1,4 @@
-package com.twitter.service;
+package com.twitter.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -9,7 +9,6 @@ import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 
-import com.twitter.service.impl.PostServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

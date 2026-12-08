@@ -25,11 +25,27 @@
         <span class="muted" th:text="'@' + ${post.authorUsername} + ' · ' + ${post.createdLabel}">@user · Dec 2, 10:00</span>
     </div>
     <p class="post-text" th:text="${post.text}">Post text</p>
-    <button th:if="${post.mine}" type="button" class="link danger"
-            th:attr="hx-delete=@{/posts/{id}(id=${post.id})}"
-            hx-target="closest .post" hx-swap="outerHTML"
-            hx-confirm="Delete this post?">Delete</button>
+    <div class="post-actions">
+        <th:block th:with="postId=${post.id}, likeCount=${post.likeCount}, liked=${post.likedByViewer}">
+            <span th:replace="~{fragments/posts :: likeButton}"></span>
+        </th:block>
+        <button th:if="${post.mine}" type="button" class="link danger"
+                th:attr="hx-delete=@{/posts/{id}(id=${post.id})}"
+                hx-target="closest .post" hx-swap="outerHTML"
+                hx-confirm="Delete this post?">Delete</button>
+    </div>
 </article>
+
+<span th:fragment="likeButton" class="like-box">
+    <button th:if="${!liked}" type="button" class="link like"
+            th:attr="hx-post=@{/posts/{id}/like(id=${postId})}"
+            hx-target="closest .like-box" hx-swap="outerHTML"
+            aria-label="Like">♡ <span th:text="${likeCount}">0</span></button>
+    <button th:if="${liked}" type="button" class="link like liked"
+            th:attr="hx-delete=@{/posts/{id}/like(id=${postId})}"
+            hx-target="closest .like-box" hx-swap="outerHTML"
+            aria-label="Unlike">♥ <span th:text="${likeCount}">0</span></button>
+</span>
 
 <th:block th:fragment="postList">
     <th:block th:each="post : ${posts}">

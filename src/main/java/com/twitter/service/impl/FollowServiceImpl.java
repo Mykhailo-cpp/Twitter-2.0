@@ -47,7 +47,7 @@ public class FollowServiceImpl implements FollowService {
     public void unfollow(String followerUsername, String targetUsername) {
         User follower = requireUser(followerUsername);
         User target = requireUser(targetUsername);
-        follows.deleteById(new FollowId(follower.getId(), target.getId()));
+        follows.findById(new FollowId(follower.getId(), target.getId())).ifPresent(follows::delete);
     }
 
     @Override

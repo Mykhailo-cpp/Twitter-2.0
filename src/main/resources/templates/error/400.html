@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Bad request')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell(~{::section})}">
+    <section>
+        <h1 class="page-title">That request did not work</h1>
+        <p class="error empty" th:text="${message}">Bad request</p>
+        <p class="empty"><a class="link" th:href="@{/}">Back to home</a></p>
+    </section>
+</div>
+</body>
+</html>
